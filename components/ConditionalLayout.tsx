@@ -10,8 +10,10 @@ export default function ConditionalLayout({ children }: { children: React.ReactN
   // Proof Ledger is a private, self-contained application. It must never show
   // ATA navigation, branding or footer links.
   const isProofLedger = pathname.startsWith('/proof-ledger')
+  // The QR showroom is a full-screen app of its own.
+  const isShowroom = pathname.startsWith('/showroom')
 
-  if (isHome || isAdmin || isProofLedger) {
+  if (isHome || isAdmin || isProofLedger || isShowroom) {
     return <>{children}</>
   }
 

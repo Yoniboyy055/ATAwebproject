@@ -428,3 +428,21 @@ model AtaAuditEvent {
   @@index([actorSubject, occurredAt])
   @@map("ata_audit_events")
 }
+
+// Live deals shown in the showroom. Edited in Admin > Deals.
+model Deal {
+  id          String    @id @default(cuid())
+  title       String
+  description String?   @db.Text
+  price       Float?
+  currency    String    @default("USD")
+  endsAt      DateTime?
+  image       String?   @db.Text // small JPEG stored as a data URL so it works offline
+  tour        String?
+  active      Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([active, endsAt])
+  @@map("deals")
+}

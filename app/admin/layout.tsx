@@ -8,6 +8,7 @@ const NAV = [
   { href: '/admin/enquiries', label: 'Enquiries', icon: '✉' },
   { href: '/admin/bookings', label: 'Bookings', icon: '📋' },
   { href: '/admin/packages', label: 'Packages', icon: '🗂' },
+  { href: '/admin/deals', label: 'Deals', icon: '★' },
   { href: '/admin/users', label: 'Users', icon: '👤' },
   { href: '/admin/payments', label: 'Payments', icon: '💳' },
   { href: '/admin/blog', label: 'Blog', icon: '✏' },
