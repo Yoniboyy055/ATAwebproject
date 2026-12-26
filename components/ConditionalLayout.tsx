@@ -10,8 +10,12 @@ export default function ConditionalLayout({ children }: { children: React.ReactN
   // Proof Ledger is a private, self-contained application. It must never show
   // ATA navigation, branding or footer links.
   const isProofLedger = pathname.startsWith('/proof-ledger')
+  const isAtaExperience =
+    pathname.startsWith('/tours/flagship-preview') ||
+    pathname.startsWith('/ata-admin') ||
+    pathname.startsWith('/ata-review')
 
-  if (isHome || isAdmin || isProofLedger) {
+  if (isHome || isAdmin || isProofLedger || isAtaExperience) {
     return <>{children}</>
   }
 
