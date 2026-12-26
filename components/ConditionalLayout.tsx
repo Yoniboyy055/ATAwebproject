@@ -14,8 +14,10 @@ export default function ConditionalLayout({ children }: { children: React.ReactN
     pathname.startsWith('/tours/flagship-preview') ||
     pathname.startsWith('/ata-admin') ||
     pathname.startsWith('/ata-review')
+  // The QR showroom is a full-screen app of its own.
+  const isShowroom = pathname.startsWith('/showroom')
 
-  if (isHome || isAdmin || isProofLedger || isAtaExperience) {
+  if (isHome || isAdmin || isProofLedger || isAtaExperience || isShowroom) {
     return <>{children}</>
   }
 
