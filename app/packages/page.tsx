@@ -28,7 +28,7 @@ export default function PackagesPage() {
   useEffect(() => {
     const load = async () => {
       try {
-        const res = await fetch('/api/admin/packages')
+        const res = await fetch('/api/packages')
         if (res.ok) {
           const d = await res.json()
           setPackages(d.packages || [])

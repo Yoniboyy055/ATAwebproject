@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
+import { prisma } from '@/lib/prisma'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -36,16 +37,10 @@ const mockPackages = [
 ]
 
 export async function GET() {
+  // Public list of packages, edited by the owner in Admin > Packages.
   try {
-    const session = await getServerSession()
-    if (!session) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-    }
-
-    return NextResponse.json({
-      packages: mockPackages,
-      total: mockPackages.length,
-    })
+    const packages = await prisma.package.findMany({ orderBy: [{ recommended: 'desc' }, { createdAt: 'asc' }] })
+    return NextResponse.json({ packages, total: packages.length })
   } catch (error) {
     console.error('Error fetching packages:', error)
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 })

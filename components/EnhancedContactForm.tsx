@@ -6,6 +6,7 @@ import { getTranslation } from '@/lib/lang'
 import { BRAND } from '@/lib/config'
 import Button, { buttonClasses } from '@/components/ui/Button'
 import Input from '@/components/ui/Input'
+import { isOfflineModeClient } from '@/lib/offline'
 
 type RequestType = 'quickQuote' | 'fullTrip' | 'package' | 'visa' | 'other'
 type TravelerType = 'local' | 'diaspora'
@@ -19,8 +20,12 @@ export default function EnhancedContactForm() {
     to: '',
     dates: '',
     passengers: '1',
-    notes: ''
+    notes: '',
+    name: '',
+    phone: '',
+    email: ''
   })
+  const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
 
   const getRequestTypeLabel = (type: RequestType): string => {
     const labelMap: Record<RequestType, string> = {
@@ -60,9 +65,30 @@ export default function EnhancedContactForm() {
     }))
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     const message = buildWhatsAppMessage()
+    if (isOfflineModeClient) {
+      // Offline handover: save the request so it appears in Admin > Enquiries.
+      setSaveState('saving')
+      try {
+        const res = await fetch('/api/enquiries', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: formData.name,
+            phone: formData.phone,
+            email: formData.email || 'not-given@offline.local',
+            service: getRequestTypeLabel(requestType),
+            details: message,
+          }),
+        })
+        setSaveState(res.ok ? 'saved' : 'error')
+      } catch {
+        setSaveState('error')
+      }
+      return
+    }
     const whatsappUrl = `https://wa.me/${BRAND.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`
     window.open(whatsappUrl, '_blank')
   }
@@ -191,6 +217,20 @@ export default function EnhancedContactForm() {
           {buildWhatsAppMessage()}
         </p>
       </div>
+
+      {isOfflineModeClient && (
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <Input label="Name" name="name" value={formData.name} onChange={handleInputChange} required />
+          <Input label="Phone" name="phone" value={formData.phone} onChange={handleInputChange} required />
+          <Input label="Email (optional)" name="email" type="email" value={formData.email} onChange={handleInputChange} />
+        </div>
+      )}
+      {isOfflineModeClient && saveState === 'saved' && (
+        <p className="text-sm font-semibold text-green-700">Request saved. It is now in Admin, Enquiries.</p>
+      )}
+      {isOfflineModeClient && saveState === 'error' && (
+        <p className="text-sm font-semibold text-red-700">Could not save. Please fill in name and phone.</p>
+      )}
 
       {/* Submit Button */}
       <Button type="submit" size="lg" className="w-full">

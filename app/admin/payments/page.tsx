@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
+import { isOfflineModeClient } from '@/lib/offline'
 
 interface Payment {
   id: string
@@ -58,6 +59,11 @@ export default function PaymentsAdminPage() {
         <h1 style={{ fontSize: 26, fontWeight: 700, color: navy, margin: '0 0 4px' }}>Payments & Revenue</h1>
         <p style={{ color: '#64748b', fontSize: 14, margin: 0 }}>Payment records and transaction history</p>
       </div>
+      {isOfflineModeClient && (
+        <div style={{ marginBottom: 20, padding: '12px 16px', borderRadius: 10, background: '#fef3c7', color: '#92400e', fontSize: 14 }}>
+          Online only. Card payments need the internet and a payment account, so none are taken on this computer. Record cash or bank payments in the booking notes.
+        </div>
+      )}
 
       {/* Summary Cards */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16, marginBottom: 24 }}>

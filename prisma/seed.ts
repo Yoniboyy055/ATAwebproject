@@ -19,7 +19,7 @@ async function main() {
         'Airport transfer',
         'Travel documentation assistance',
       ],
-      note: 'Available for most Ethiopian domestic routes',
+      note: 'Sample package: edit the price and details in the admin',
     },
     {
       type: 'Local',
@@ -41,7 +41,7 @@ async function main() {
       type: 'Diaspora',
       title: 'Standard Diaspora Package',
       description:
-        'Complete travel solution for the Ethiopian diaspora community returning home.',
+        'Complete travel solution for the Eritrean diaspora community returning home.',
       price: 899,
       recommended: false,
       includes: [
@@ -51,7 +51,7 @@ async function main() {
         'Travel documentation assistance',
         'SIM card on arrival',
       ],
-      note: 'Valid for Ethiopian diaspora worldwide',
+      note: 'Sample package for Eritrean diaspora travellers: edit in the admin',
     },
     {
       type: 'Diaspora',
