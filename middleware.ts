@@ -6,7 +6,8 @@ const COOKIE = 'ata-admin'
 
 async function verify(token: string): Promise<boolean> {
   try {
-    const secret = process.env.ADMIN_SECRET || process.env.NEXTAUTH_SECRET || 'ata-admin-fallback-secret'
+    const secret = process.env.ADMIN_SECRET || process.env.NEXTAUTH_SECRET
+    if (!secret) return false
     const dot = token.indexOf('.')
     if (dot === -1) return false
     const ts = token.slice(0, dot)

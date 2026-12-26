@@ -2,7 +2,9 @@ const ALGORITHM = { name: 'HMAC', hash: 'SHA-256' } as const
 const TOKEN_TTL = 7 * 24 * 60 * 60 * 1000 // 7 days
 
 function secret(): string {
-  return process.env.ADMIN_SECRET || process.env.NEXTAUTH_SECRET || 'ata-admin-fallback-secret'
+  const value = process.env.ADMIN_SECRET || process.env.NEXTAUTH_SECRET
+  if (!value) throw new Error('ADMIN_SECRET or NEXTAUTH_SECRET must be set')
+  return value
 }
 
 async function key(usage: 'sign' | 'verify'): Promise<CryptoKey> {

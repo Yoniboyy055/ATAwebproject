@@ -9,9 +9,10 @@ export const runtime = 'nodejs'
 export async function POST(req: NextRequest) {
   try {
     const { password } = await req.json()
-    const adminPassword = process.env.ADMIN_PASSWORD || 'ata-admin-2024'
+    const adminPassword = process.env.ADMIN_PASSWORD
 
-    if (!password || password !== adminPassword) {
+    // No built-in default: without ADMIN_PASSWORD set, nobody can sign in.
+    if (!adminPassword || !password || password !== adminPassword) {
       return NextResponse.json({ error: 'Incorrect password' }, { status: 401 })
     }
 
